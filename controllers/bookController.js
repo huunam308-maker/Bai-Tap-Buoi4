@@ -14,13 +14,8 @@ async function list(req, res) {
     }
 
     const keyword = (query ?? "").trim().toLowerCase();
-    const allBooks = await books.list();
 
-    const matches = allBooks.filter(book =>
-        book.title.toLowerCase().includes(keyword)
-    );
-
-    res.json(matches);
+    res.json(await books.list(keyword));
 }
 
 async function find(req, res) {

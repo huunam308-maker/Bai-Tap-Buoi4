@@ -24,7 +24,7 @@ async function list(req, res) {
 }
 
 async function find(req, res) {
-    const product = await products.find(Number(req.params.id));
+    const product = await products.find(req.params.id);
 
     if (!product) {
         return missing(res);
@@ -36,7 +36,8 @@ async function find(req, res) {
 async function create(req, res) {
     const data = req.body;
 
-    if (await products.existsCode(data.code)) {
+    if (data.code !== undefined &&
+        await products.existsCode(data.code)) {
         return res.status(409).json({
             error: "Mã sản phẩm đã tồn tại"
         });
@@ -48,7 +49,7 @@ async function create(req, res) {
 }
 
 async function update(req, res) {
-    const id = Number(req.params.id);
+    const id = req.params.id;
     const product = await products.find(id);
 
     if (!product) {
@@ -57,7 +58,8 @@ async function update(req, res) {
 
     const data = req.body;
 
-    if (await products.existsCode(data.code, id)) {
+    if (data.code !== undefined &&
+        await products.existsCode(data.code, id)) {
         return res.status(409).json({
             error: "Mã sản phẩm đã tồn tại"
         });
@@ -67,7 +69,7 @@ async function update(req, res) {
 }
 
 async function remove(req, res) {
-    const id = Number(req.params.id);
+    const id = req.params.id;
 
     if (!await products.remove(id)) {
         return missing(res);

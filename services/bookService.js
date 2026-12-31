@@ -1,13 +1,26 @@
 import { v4 as uuidv4 } from "uuid";
 
-const books = [];
+const books = [
+    {
+        id: "1",
+        title: "Node.js cơ bản"
+    },
+    {
+        id: "2",
+        title: "Express thực hành"
+    }
+];
 
-function list() {
-    return [...books];
+function list(q = "") {
+    const keyword = q.trim().toLowerCase();
+
+    return books.filter(book =>
+        book.title.toLowerCase().includes(keyword)
+    );
 }
 
 function find(id) {
-    return books.find(book => book.id === id);
+    return books.find(book => book.id === String(id));
 }
 
 function create(title) {
@@ -23,15 +36,18 @@ function create(title) {
 function update(id, title) {
     const book = find(id);
 
-    if (book) {
-        book.title = title;
+    if (!book) {
+        return null;
     }
 
+    book.title = title;
     return book;
 }
 
 function remove(id) {
-    const index = books.findIndex(book => book.id === id);
+    const index = books.findIndex(
+        book => book.id === String(id)
+    );
 
     if (index === -1) {
         return false;
